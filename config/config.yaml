@@ -1,0 +1,29 @@
+model:
+  # bert_path: "bert-base-uncased"
+  bert_path: "huawei-noah/TinyBERT_General_4L_312D"
+  embedding_size: 312
+  # embedding_size: 768
+  cnn_filters: 128
+  cnn_kernels: 4
+  hidden_size: 512 
+  dropout: 0.1
+  
+
+
+
+train:
+  seed: 1331
+  batch_size: 16
+  max_length: 60
+  epochs: 50
+  # lr_bert: 0.0001
+  lr_bert: 0.00005
+  lr_model: 0.001
+  gamma: 0.96
+
+data:
+  train_path: "./data/atis/atis-2.train.w-intent.iob"
+  test_path: "./data/atis/atis-2.dev.w-intent.iob"
+  # train_path: "./data/snips/snips_train.iob"
+  # test_path: "./data/snips/snips_dev.iob"
+  save_dir: "./models"
